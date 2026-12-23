@@ -1,0 +1,50 @@
+﻿@model AgentDemo.Models.AgentPage
+@{
+    ViewData["Title"] = "Product AI Assistant";
+}
+<div class="container py-4">
+    <h1>Product AI Assistant</h1>
+    <p class="text-muted">
+        Ask about product prices and stock.
+    </p>
+    <form asp-action="Index" method="post">
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+        <label asp-for="Question" class="form-label">
+            Your question
+        </label>
+        <textarea asp-for="Question" rows="3"
+                  class="form-control"></textarea>
+        <span asp-validation-for="Question"
+              class="text-danger"></span>
+        <button type="submit" class="btn btn-primary mt-3">
+            Ask assistant
+        </button>
+        <a asp-action="Index"
+           class="btn btn-outline-secondary mt-3">
+            Clear
+        </a>
+    </form>
+    @if (Model.Answer is not null)
+    {
+        <div class="card mt-4">
+            <div class="card-header">AI response</div>
+            <div class="card-body"
+                 style="white-space: pre-wrap">
+                @Model.Answer
+            </div>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.Evidence))
+    {
+        <details class="mt-3">
+            <summary>Database tool results</summary>
+            <pre class="bg-light p-3"
+                 style="white-space: pre-wrap; overflow-wrap: anywhere">@Model.Evidence</pre>
+        </details>
+    }
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
